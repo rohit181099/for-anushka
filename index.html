@@ -1,174 +1,345 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shruti ❤️</title>
+<title>For Anushka ❤️</title>
 
 <style>
-body {
-  margin:0;
-  height:100vh;
-  font-family:Arial, sans-serif;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  background:linear-gradient(135deg,#ffd6e7,#ffeef5);
-  overflow:hidden;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-/* Floating hearts */
-.heart {
-  position:absolute;
-  color:#ff4d88;
-  font-size:18px;
-  animation: float 6s linear infinite;
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ffe0ec, #ffc2d8, #fff0f5);
+    overflow: hidden;
 }
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ff4d88;
+    animation: float 7s linear infinite;
+    pointer-events: none;
+}
+
 @keyframes float {
-  from {transform:translateY(100vh);}
-  to {transform:translateY(-10vh);}
+    0% { transform: translateY(0) rotate(0); opacity: 0; }
+    20% { opacity: 0.8; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
 }
 
 .card {
-  background:white;
-  padding:35px;
-  border-radius:18px;
-  text-align:center;
-  box-shadow:0 10px 30px rgba(0,0,0,0.15);
-  width:330px;
-  position:relative;
+    width: min(90%, 430px);
+    padding: 35px 25px;
+    background: rgba(255,255,255,0.92);
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(210, 50, 110, 0.18);
+    position: relative;
+    z-index: 2;
 }
 
-h2 { margin-bottom:15px; }
+.teddy {
+    font-size: 85px;
+    animation: bounce 2s infinite;
+    margin-bottom: 15px;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+h1 {
+    color: #d6336c;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #777;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.question {
+    color: #333;
+    font-size: 23px;
+    font-weight: bold;
+    line-height: 1.4;
+    margin-bottom: 25px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    min-height: 55px;
+    align-items: center;
+}
 
 button {
-  padding:12px 22px;
-  margin:10px;
-  border:none;
-  border-radius:25px;
-  font-size:16px;
-  cursor:pointer;
+    padding: 13px 27px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
 }
 
-#yes { background:#ff4d88; color:white; }
-#no { background:#eee; position:relative; }
-
-#msg, #letter, #photo { display:none; }
-
-#letter {
-  margin-top:15px;
-  font-size:15px;
-  color:#444;
-  min-height:60px;
+#yes {
+    background: #ff4081;
+    color: white;
+    box-shadow: 0 5px 15px #ffb0ca;
 }
 
-img {
-  width:200px;
-  border-radius:15px;
-  margin-top:15px;
+#yes:hover {
+    transform: scale(1.12);
 }
 
-#countdown {
-  font-size:14px;
-  margin-bottom:10px;
-  color:#666;
+#no {
+    background: #eee;
+    color: #555;
+}
+
+.small {
+    margin-top: 22px;
+    font-size: 12px;
+    color: #aaa;
+}
+
+#success {
+    display: none;
+}
+
+#success h1 {
+    font-size: 32px;
+}
+
+.love-message {
+    color: #555;
+    line-height: 1.8;
+    font-size: 16px;
+    margin-top: 20px;
+}
+
+.big-heart {
+    font-size: 75px;
+    animation: heartbeat 1s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+#celebration {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+@media(max-width:400px) {
+    .card { padding: 28px 18px; }
+    h1 { font-size: 25px; }
+    .question { font-size: 21px; }
 }
 </style>
 </head>
+
 <body>
 
-<div class="card">
-  <div id="countdown"></div>
+<div class="card" id="main">
 
-  <h2>Shruti, will you be my Valentine? 💖</h2>
+    <div class="teddy">🧸💗</div>
 
-  <button id="yes">Yes</button>
-  <button id="no">No</button>
+    <h1>Hey Anushka! ❤️</h1>
 
-  <h3 id="msg">YAY! 🎉 I Love You ❤️</h3>
+    <p class="subtitle">
+        I have something special to ask you...
+        And I've been waiting for the right moment.
+    </p>
 
-  <div id="letter"></div>
+    <div class="question">
+        Will you be my girlfriend? 💍
+    </div>
 
-  <!-- Replace with your image -->
-  <img id="photo" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+    <div class="buttons">
+        <button id="yes" onclick="sayYes()">
+            YES! ❤️
+        </button>
+
+        <button id="no">
+            No 🙈
+        </button>
+    </div>
+
+    <p class="small">
+        I've got a little surprise for you 💌
+    </p>
+
 </div>
 
-<audio id="music" loop>
-  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
-</audio>
+<div class="card" id="success">
 
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <div class="big-heart">❤️</div>
+
+    <h1>YOU SAID YES!!</h1>
+
+    <div style="font-size:45px;margin:15px">
+        🥹💕🎉
+    </div>
+
+    <p class="love-message">
+        Anushka, you just made my day
+        a hundred times more beautiful! ❤️
+        <br><br>
+
+        I don't promise that every day will be perfect,
+        but I promise to make you smile,
+        stand beside you, respect you,
+        and make beautiful memories together.
+        <br><br>
+
+        Here's to our little beginning! 🥂
+        <br><br>
+
+        <b>Will you let me make you feel special,
+        every single day? ❤️</b>
+    </p>
+
+    <p style="font-size:20px;margin-top:25px;color:#d6336c">
+        Yours, with lots of love 💗
+    </p>
+
+</div>
+
+<canvas id="celebration"></canvas>
 
 <script>
-const noBtn = document.getElementById("no");
-const yesBtn = document.getElementById("yes");
-const msg = document.getElementById("msg");
-const letter = document.getElementById("letter");
-const photo = document.getElementById("photo");
-const music = document.getElementById("music");
 
-/* Escaping NO button */
-noBtn.addEventListener("mouseover", () => {
-  const x = Math.random()*250 - 120;
-  const y = Math.random()*250 - 120;
-  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["❤️","💕","💗","💖","💘"][
+        Math.floor(Math.random()*5)
+    ];
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (15+Math.random()*25) + "px";
+    heart.style.animationDuration = (4+Math.random()*5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 400);
+
+
+// Playful NO button
+const noBtn = document.getElementById("no");
+
+function moveNoButton() {
+    const padding = 15;
+    const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+    const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = Math.max(padding, Math.random()*maxX) + "px";
+    noBtn.style.top = Math.max(padding, Math.random()*maxY) + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveNoButton();
 });
 
-/* Yes click */
-yesBtn.addEventListener("click", () => {
-  msg.style.display="block";
-  photo.style.display="block";
-  letter.style.display="block";
-  music.play();
+noBtn.addEventListener("click", function() {
+    alert("That's okay! Take your time ❤️");
+});
 
-  confetti({particleCount:200,spread:120,origin:{y:0.6}});
 
-  typeLetter();
-// });
-// <script>
-// yesBtn.addEventListener("click", () => {
-//   window.location.href = "proposal.html";
-// });
-// </script>
+// YES button
+function sayYes() {
 
-/* Typing love letter */
-const text = "From the moment you came into my life, everything became more beautiful. I don't need a perfect day, I just need you. Happy Valentine's Day ❤️";
-let i=0;
-function typeLetter(){
-  if(i<text.length){
-    letter.innerHTML += text.charAt(i);
-    i++;
-    setTimeout(typeLetter,35);
-  }
+    document.getElementById("main").style.display = "none";
+    document.getElementById("success").style.display = "block";
+
+    noBtn.style.display = "none";
+
+    launchConfetti();
+
 }
 
-/* Countdown to Feb 14 */
-const countdown = document.getElementById("countdown");
-function updateCountdown(){
-  const valentine = new Date(new Date().getFullYear(),1,14);
-  const now = new Date();
-  const diff = valentine - now;
 
-  if(diff>0){
-    const d = Math.floor(diff/1000/60/60/24);
-    countdown.innerHTML = "⏳ " + d + " days until Valentine's Day";
-  } else {
-    countdown.innerHTML = "Happy Valentine's Day 💖";
-  }
+// Confetti animation - no external libraries
+function launchConfetti() {
+
+    const canvas = document.getElementById("celebration");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const pieces = [];
+
+    for(let i=0; i<180; i++) {
+        pieces.push({
+            x: Math.random()*canvas.width,
+            y: -Math.random()*canvas.height,
+            size: 5+Math.random()*8,
+            speed: 2+Math.random()*5,
+            color: ["#ff4081","#ff80ab","#ffd700","#ff1744"][
+                Math.floor(Math.random()*4)
+            ],
+            rotation: Math.random()*360
+        });
+    }
+
+    let frames = 0;
+
+    function animate() {
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+
+        pieces.forEach(p => {
+            p.y += p.speed;
+            p.rotation += 3;
+
+            ctx.save();
+            ctx.translate(p.x,p.y);
+            ctx.rotate(p.rotation*Math.PI/180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size);
+            ctx.restore();
+
+            if(p.y > canvas.height) {
+                p.y = -20;
+                p.x = Math.random()*canvas.width;
+            }
+        });
+
+        frames++;
+        if(frames < 500) requestAnimationFrame(animate);
+    }
+
+    animate();
 }
-updateCountdown();
 
-/* Floating hearts generator */
-setInterval(()=>{
-  const heart=document.createElement("div");
-  heart.className="heart";
-  heart.style.left=Math.random()*100+"vw";
-  heart.innerHTML="❤";
-  heart.style.fontSize=(Math.random()*20+10)+"px";
-  document.body.appendChild(heart);
-
-  setTimeout(()=>heart.remove(),6000);
-},300);
 </script>
 
 </body>
