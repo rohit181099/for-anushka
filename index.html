@@ -1,346 +1,172 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Anushka ❤️</title>
-
+<meta name="theme-color" content="#ffe5ee">
+<title>Anushka, a little question for you ❤️</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: 'Arial', sans-serif;
-    background: linear-gradient(135deg, #ffe0ec, #ffc2d8, #fff0f5);
-    overflow: hidden;
-}
-
-.heart {
-    position: fixed;
-    bottom: -30px;
-    color: #ff4d88;
-    animation: float 7s linear infinite;
-    pointer-events: none;
-}
-
-@keyframes float {
-    0% { transform: translateY(0) rotate(0); opacity: 0; }
-    20% { opacity: 0.8; }
-    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
-}
-
-.card {
-    width: min(90%, 430px);
-    padding: 35px 25px;
-    background: rgba(255,255,255,0.92);
-    border-radius: 25px;
-    text-align: center;
-    box-shadow: 0 15px 50px rgba(210, 50, 110, 0.18);
-    position: relative;
-    z-index: 2;
-}
-
-.teddy {
-    font-size: 85px;
-    animation: bounce 2s infinite;
-    margin-bottom: 15px;
-}
-
-@keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-}
-
-h1 {
-    color: #d6336c;
-    font-size: 28px;
-    margin-bottom: 15px;
-}
-
-.subtitle {
-    color: #777;
-    font-size: 15px;
-    line-height: 1.6;
-    margin-bottom: 25px;
-}
-
-.question {
-    color: #333;
-    font-size: 23px;
-    font-weight: bold;
-    line-height: 1.4;
-    margin-bottom: 25px;
-}
-
-.buttons {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    min-height: 55px;
-    align-items: center;
-}
-
-button {
-    padding: 13px 27px;
-    border: none;
-    border-radius: 30px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: transform 0.2s;
-}
-
-#yes {
-    background: #ff4081;
-    color: white;
-    box-shadow: 0 5px 15px #ffb0ca;
-}
-
-#yes:hover {
-    transform: scale(1.12);
-}
-
-#no {
-    background: #eee;
-    color: #555;
-}
-
-.small {
-    margin-top: 22px;
-    font-size: 12px;
-    color: #aaa;
-}
-
-#success {
-    display: none;
-}
-
-#success h1 {
-    font-size: 32px;
-}
-
-.love-message {
-    color: #555;
-    line-height: 1.8;
-    font-size: 16px;
-    margin-top: 20px;
-}
-
-.big-heart {
-    font-size: 75px;
-    animation: heartbeat 1s infinite;
-}
-
-@keyframes heartbeat {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.2); }
-}
-
-#celebration {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 5;
-}
-
-@media(max-width:400px) {
-    .card { padding: 28px 18px; }
-    h1 { font-size: 25px; }
-    .question { font-size: 21px; }
-}
+:root{--pink:#f04479;--deep:#a91f50;--cream:#fffafc}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:#54243a;background:radial-gradient(circle at 15% 15%,#fff 0,transparent 30%),linear-gradient(135deg,#ffe8f0,#ffc8dc 55%,#fff0f5);overflow-x:hidden}
+button{font:inherit}
+#hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.heart{position:absolute;bottom:-45px;animation:rise linear forwards;opacity:.75}
+@keyframes rise{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+.wrap{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:28px 14px}
+.panel{width:min(100%,510px);padding:clamp(24px,6vw,42px);text-align:center;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.9);border-radius:30px;box-shadow:0 22px 70px #9c31502b;backdrop-filter:blur(10px);animation:appear .8s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}
+.kicker{font:700 11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#cf668a}
+.teddy{font-size:74px;line-height:1.25;animation:bob 2.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(3deg)}}
+h1{font-size:clamp(29px,7vw,39px);color:var(--deep);margin:12px 0}
+.intro{font:15px/1.75 Arial,sans-serif;color:#80576a;margin:0 auto 22px;max-width:370px}
+.question{font-size:clamp(23px,6vw,30px);line-height:1.35;color:#4e2638;margin:24px 0}
+.actions{display:flex;justify-content:center;align-items:center;gap:14px;min-height:58px;position:relative}
+.btn{border:0;border-radius:999px;padding:14px 26px;font:700 15px Arial,sans-serif;cursor:pointer;box-shadow:0 8px 20px #a91f5020;transition:transform .2s,box-shadow .2s}
+.btn:active{transform:scale(.96)}
+.yes{background:linear-gradient(135deg,#f75d91,#d92f6a);color:white}
+.yes:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 12px 24px #d92f6a45}
+.no{background:#f4e9ee;color:#765b67}
+.hint{font:12px Arial,sans-serif;color:#b18a9a;margin-top:23px}
+#answer{display:none}
+.bigheart{font-size:62px;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.16)}}
+.note{font:15px/1.8 Arial,sans-serif;color:#765366;margin:12px auto 22px;max-width:410px}
+.signature{color:var(--deep);font-size:22px;margin-top:20px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0}
+.photo{margin:0;overflow:hidden;border-radius:18px;background:#f9dce7;box-shadow:0 9px 22px #9c31502b;transform:rotate(var(--tilt));animation:photoFloat 4s ease-in-out infinite;animation-delay:var(--delay)}
+.photo:nth-child(2n){animation-direction:reverse}
+.photo img{display:block;width:100%;height:205px;object-fit:cover;transition:transform .7s}
+.photo:hover img{transform:scale(1.08)}
+@keyframes photoFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.caption{font:12px Arial,sans-serif;color:#a24a6d;padding:9px}
+.music{position:fixed;right:14px;top:14px;z-index:5;border:1px solid #fff;background:#ffffffdc;color:#a52a59;border-radius:999px;padding:10px 14px;font:700 12px Arial,sans-serif;box-shadow:0 5px 18px #9c315022;cursor:pointer}
+.footer{font:11px Arial,sans-serif;color:#b17c91;margin-top:18px}
+@media(max-width:380px){.photo img{height:160px}.panel{padding:24px 18px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
-
 <body>
+<div id="hearts" aria-hidden="true"></div>
+<button class="music" id="musicBtn" type="button">♫ Play our song</button>
+<audio id="song" loop preload="metadata">
+  <source src="music/gehra-hua.mp3" type="audio/mpeg">
+</audio>
 
-<div class="card" id="main">
-
+<main class="wrap">
+  <section class="panel" id="questionPanel">
+    <div class="kicker">A little something for you</div>
     <div class="teddy">🧸💗</div>
-
-    <h1>Hey Anushka! ❤️</h1>
-
-    <p class="subtitle">
-        I have something special to ask you...
-        And I've been waiting for the right moment.
-    </p>
-
-    <div class="question">
-        Will you be my girlfriend? 💍
+    <h1>Hey, Anushka!</h1>
+    <p class="intro">I have a question for you. I could have just asked, but you deserve a little something special. So… here goes. 💌</p>
+    <div class="question">Will you be my girlfriend? ❤️</div>
+    <div class="actions">
+      <button class="btn yes" id="yesBtn">Yes, absolutely! 💖</button>
+      <button class="btn no" id="noBtn">No 🙈</button>
     </div>
+    <p class="hint">P.S. There's a tiny surprise waiting behind “Yes”.</p>
+    <div class="footer">Made with a little courage and a lot of heart.</div>
+  </section>
 
-    <div class="buttons">
-        <button id="yes" onclick="sayYes()">
-            YES! ❤️
-        </button>
-
-        <button id="no">
-            No 🙈
-        </button>
+  <section class="panel" id="answer">
+    <div class="bigheart">❤️</div>
+    <div class="kicker">The beginning of something lovely</div>
+    <h1>Yay, Anushka! 🥹</h1>
+    <p class="note">You just made me really, really happy. I don't expect every day to be perfect. I just hope we can make the ordinary days special, laugh a lot, be honest with each other, and create memories worth keeping.</p>
+    <div class="gallery">
+      <figure class="photo" style="--tilt:-2deg;--delay:0s"><img src="images/memory-1.jpg" alt="A lovely memory of Anushka"><figcaption class="caption">A smile worth remembering 💗</figcaption></figure>
+      <figure class="photo" style="--tilt:2deg;--delay:.4s"><img src="images/memory-2.jpg" alt="A lovely memory of Anushka"><figcaption class="caption">Simply beautiful ✨</figcaption></figure>
+      <figure class="photo" style="--tilt:2deg;--delay:.8s"><img src="images/memory-3.jpg" alt="A lovely memory of Anushka"><figcaption class="caption">One for the memories 🌷</figcaption></figure>
+      <figure class="photo" style="--tilt:-2deg;--delay:1.2s"><img src="images/memory-4.jpg" alt="A lovely memory of Anushka"><figcaption class="caption">Here's to more moments 💕</figcaption></figure>
     </div>
-
-    <p class="small">
-        I've got a little surprise for you 💌
-    </p>
-
-</div>
-
-<div class="card" id="success">
-
-    <div class="big-heart">❤️</div>
-
-    <h1>YOU SAID YES!!</h1>
-
-    <div style="font-size:45px;margin:15px">
-        🥹💕🎉
-    </div>
-
-    <p class="love-message">
-        Anushka, you just made my day
-        a hundred times more beautiful! ❤️
-        <br><br>
-
-        I don't promise that every day will be perfect,
-        but I promise to make you smile,
-        stand beside you, respect you,
-        and make beautiful memories together.
-        <br><br>
-
-        Here's to our little beginning! 🥂
-        <br><br>
-
-        <b>Will you let me make you feel special,
-        every single day? ❤️</b>
-    </p>
-
-    <p style="font-size:20px;margin-top:25px;color:#d6336c">
-        Yours, with lots of love 💗
-    </p>
-
-</div>
-
-<canvas id="celebration"></canvas>
+    <p class="note"><strong>So, here's to us — one beautiful chapter at a time.</strong></p>
+    <div class="signature">With love, Rohit ❤️</div>
+    <div class="footer">P.S. You can replay the song anytime using the button above.</div>
+  </section>
+</main>
 
 <script>
+const song = document.getElementById('song');
+const musicBtn = document.getElementById('musicBtn');
+let musicStarted = false;
 
-// Floating hearts
-function createHeart() {
-    const heart = document.createElement("div");
-    heart.className = "heart";
-    heart.innerHTML = ["❤️","💕","💗","💖","💘"][
-        Math.floor(Math.random()*5)
-    ];
+async function toggleMusic(){
+  if(song.paused){
+    try{ await song.play(); musicStarted=true; musicBtn.textContent='♫ Pause our song'; }
+    catch(e){ musicBtn.textContent='Tap to play ♫'; }
+  }else{
+    song.pause(); musicBtn.textContent='♫ Play our song';
+  }
+}
+musicBtn.addEventListener('click', toggleMusic);
 
-    heart.style.left = Math.random()*100 + "vw";
-    heart.style.fontSize = (15+Math.random()*25) + "px";
-    heart.style.animationDuration = (4+Math.random()*5) + "s";
-
-    document.body.appendChild(heart);
-
-    setTimeout(() => heart.remove(), 9000);
+function startMusicAfterTap(){
+  if(!musicStarted){
+    song.play().then(()=>{musicStarted=true;musicBtn.textContent='♫ Pause our song';})
+      .catch(()=>{musicBtn.textContent='♫ Play our song';});
+  }
 }
 
-setInterval(createHeart, 400);
-
-
-// Playful NO button
-const noBtn = document.getElementById("no");
-
-function moveNoButton() {
-    const padding = 15;
-    const maxX = window.innerWidth - noBtn.offsetWidth - padding;
-    const maxY = window.innerHeight - noBtn.offsetHeight - padding;
-
-    noBtn.style.position = "fixed";
-    noBtn.style.left = Math.max(padding, Math.random()*maxX) + "px";
-    noBtn.style.top = Math.max(padding, Math.random()*maxY) + "px";
+const noBtn=document.getElementById('noBtn');
+function dodgeNo(){
+  const margin=12;
+  const maxX=Math.max(margin,window.innerWidth-noBtn.offsetWidth-margin);
+  const maxY=Math.max(margin,window.innerHeight-noBtn.offsetHeight-margin);
+  noBtn.style.position='fixed';
+  noBtn.style.left=(margin+Math.random()*(maxX-margin))+'px';
+  noBtn.style.top=(margin+Math.random()*(maxY-margin))+'px';
 }
+noBtn.addEventListener('pointerenter',dodgeNo);
+noBtn.addEventListener('touchstart',e=>{e.preventDefault();dodgeNo();},{passive:false});
+noBtn.addEventListener('click',()=>{noBtn.textContent='Take your time 💗';});
 
-noBtn.addEventListener("mouseover", moveNoButton);
-noBtn.addEventListener("touchstart", function(e) {
-    e.preventDefault();
-    moveNoButton();
+document.getElementById('yesBtn').addEventListener('click',()=>{
+  startMusicAfterTap();
+  document.getElementById('questionPanel').style.display='none';
+  document.getElementById('answer').style.display='block';
+  document.body.style.overflowY='auto';
+  document.querySelector('.wrap').style.alignItems='start';
+  launchConfetti();
+  window.scrollTo({top:0,behavior:'smooth'});
 });
 
-noBtn.addEventListener("click", function() {
-    alert("That's okay! Take your time ❤️");
-});
-
-
-// YES button
-function sayYes() {
-
-    document.getElementById("main").style.display = "none";
-    document.getElementById("success").style.display = "block";
-
-    noBtn.style.display = "none";
-
-    launchConfetti();
-
+function makeHeart(){
+  const el=document.createElement('span');
+  el.className='heart';
+  el.textContent=['❤','💕','💗','💖','🌸'][Math.floor(Math.random()*5)];
+  el.style.left=Math.random()*100+'vw';
+  el.style.fontSize=(14+Math.random()*20)+'px';
+  el.style.animationDuration=(6+Math.random()*5)+'s';
+  document.getElementById('hearts').appendChild(el);
+  setTimeout(()=>el.remove(),11500);
 }
+setInterval(makeHeart,550);
 
-
-// Confetti animation - no external libraries
-function launchConfetti() {
-
-    const canvas = document.getElementById("celebration");
-    const ctx = canvas.getContext("2d");
-
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    const pieces = [];
-
-    for(let i=0; i<180; i++) {
-        pieces.push({
-            x: Math.random()*canvas.width,
-            y: -Math.random()*canvas.height,
-            size: 5+Math.random()*8,
-            speed: 2+Math.random()*5,
-            color: ["#ff4081","#ff80ab","#ffd700","#ff1744"][
-                Math.floor(Math.random()*4)
-            ],
-            rotation: Math.random()*360
-        });
-    }
-
-    let frames = 0;
-
-    function animate() {
-        ctx.clearRect(0,0,canvas.width,canvas.height);
-
-        pieces.forEach(p => {
-            p.y += p.speed;
-            p.rotation += 3;
-
-            ctx.save();
-            ctx.translate(p.x,p.y);
-            ctx.rotate(p.rotation*Math.PI/180);
-            ctx.fillStyle = p.color;
-            ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size);
-            ctx.restore();
-
-            if(p.y > canvas.height) {
-                p.y = -20;
-                p.x = Math.random()*canvas.width;
-            }
-        });
-
-        frames++;
-        if(frames < 500) requestAnimationFrame(animate);
-    }
-
-    animate();
+function launchConfetti(){
+  const canvas=document.createElement('canvas');
+  canvas.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10';
+  document.body.appendChild(canvas);
+  const ctx=canvas.getContext('2d');
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;
+  ctx.scale(dpr,dpr);
+  const colors=['#f04479','#ffb3cb','#ffd166','#ffffff','#c45b8a'];
+  const bits=Array.from({length:150},()=>({x:Math.random()*innerWidth,y:-Math.random()*innerHeight,
+    s:4+Math.random()*6,v:2+Math.random()*4,r:Math.random()*6,vr:(Math.random()-.5)*.2,
+    c:colors[Math.floor(Math.random()*colors.length)]}));
+  let frame=0;
+  function draw(){
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    bits.forEach(b=>{b.y+=b.v;b.x+=Math.sin(frame/18+b.r)*.8;b.r+=b.vr;
+      ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.r);ctx.fillStyle=b.c;ctx.fillRect(-b.s/2,-b.s/2,b.s,b.s*1.5);ctx.restore();
+      if(b.y>innerHeight+15){b.y=-15;b.x=Math.random()*innerWidth;}
+    });
+    frame++;
+    if(frame<260)requestAnimationFrame(draw);else canvas.remove();
+  }
+  draw();
 }
-
 </script>
-
 </body>
 </html>
